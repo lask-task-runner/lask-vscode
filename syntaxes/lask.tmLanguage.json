@@ -14,6 +14,7 @@
         { "include": "#keyword" },
         { "include": "#constant" },
         { "include": "#number" },
+        { "include": "#refinement" },
         { "include": "#type" },
         { "include": "#declaration" },
         { "include": "#keyword-parameter" },
@@ -150,6 +151,14 @@
     "number": {
       "name": "constant.numeric.lask",
       "match": "\\b\\d+(?:\\.\\d+)?\\b"
+    },
+    "refinement": {
+      "comment": "`where` is a keyword only directly after a type (spec 3.3, 4.7): an upper-case name, or the `>` that closes its arguments.",
+      "match": "(?:\\b([A-Z][A-Za-z0-9_]*)|(?<=[A-Za-z0-9_>]>))\\s+(where)\\b",
+      "captures": {
+        "1": { "name": "entity.name.type.lask" },
+        "2": { "name": "keyword.other.lask" }
+      }
     },
     "type": {
       "name": "entity.name.type.lask",
