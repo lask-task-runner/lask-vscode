@@ -14,6 +14,7 @@
         { "include": "#keyword" },
         { "include": "#constant" },
         { "include": "#number" },
+        { "include": "#refinement" },
         { "include": "#type" },
         { "include": "#declaration" },
         { "include": "#keyword-parameter" },
@@ -150,6 +151,39 @@
     "number": {
       "name": "constant.numeric.lask",
       "match": "\\b\\d+(?:\\.\\d+)?\\b"
+    },
+    "refinement": {
+      "comment": "`where` is a keyword only directly after a type (spec 3.3, 4.7): an upper-case name, or the `>` that closes its arguments. `it` is a keyword in the predicate that follows, which ends at a closing bracket, a comma, an `=`, `within` or the end of the line.",
+      "begin": "(?:\\b([A-Z][A-Za-z0-9_]*)|(?<=[A-Za-z0-9_>]>))\\s+(where)\\b",
+      "beginCaptures": {
+        "1": { "name": "entity.name.type.lask" },
+        "2": { "name": "keyword.other.lask" }
+      },
+      "end": "(?=[)\\],}]|\\bwithin\\b|$)|(?<![=!<>])(?==(?!=))",
+      "patterns": [{ "include": "#refinement-predicate" }]
+    },
+    "refinement-predicate": {
+      "patterns": [
+        { "name": "keyword.other.it.lask", "match": "(?<![.\\w])it\\b" },
+        {
+          "begin": "\\(",
+          "end": "\\)",
+          "beginCaptures": { "0": { "name": "punctuation.section.parens.begin.lask" } },
+          "endCaptures": { "0": { "name": "punctuation.section.parens.end.lask" } },
+          "patterns": [{ "include": "#refinement-predicate" }]
+        },
+        {
+          "begin": "\\[",
+          "end": "\\]",
+          "patterns": [{ "include": "#refinement-predicate" }]
+        },
+        {
+          "begin": "\\{",
+          "end": "\\}",
+          "patterns": [{ "include": "#refinement-predicate" }]
+        },
+        { "include": "#expression" }
+      ]
     },
     "type": {
       "name": "entity.name.type.lask",
