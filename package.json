@@ -3,7 +3,7 @@
   "displayName": "Lask Task Runner",
   "description": "Lask language support for Visual Studio Code",
   "publisher": "ToruIkeda",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "engines": {
     "vscode": "^1.70.0"
   },
