@@ -52,17 +52,27 @@
     ],
     "configuration": {
       "type": "object",
-      "title": "vscode-lask",
+      "title": "Lask",
       "properties": {
+        "lask.executablePath": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Path to the `lask` executable. Leave empty to use `lask` from your `PATH`. The language server restarts when it changes."
+        },
+        "lask.inlayHints": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Show, as an inlay hint, the environment a command expression runs in when it is not written (`$[#golang:1.25] go test`). Needs Lask 0.23.0 or later."
+        },
         "vscode-lask.executablePath": {
           "type": "string",
           "default": "",
-          "markdownDescription": "Path to `lask` executable"
+          "markdownDeprecationMessage": "Use `#lask.executablePath#` instead."
         },
         "vscode-lask.lask.inlayHints": {
           "type": "boolean",
           "default": true,
-          "markdownDescription": "Enable inlay hints"
+          "markdownDeprecationMessage": "Use `#lask.inlayHints#` instead."
         }
       }
     }
