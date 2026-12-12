@@ -84,7 +84,7 @@
       "end": "\\}",
       "beginCaptures": { "0": { "name": "punctuation.section.interpolation.begin.lask" } },
       "endCaptures": { "0": { "name": "punctuation.section.interpolation.end.lask" } },
-      "patterns": [{ "include": "#expression" }]
+      "patterns": [{ "include": "#brace-group" }, { "include": "#expression" }]
     },
     "raw-hole": {
       "comment": "#!{e} in a command: the shell parses its value (spec 6.6).",
@@ -93,7 +93,23 @@
       "end": "\\}",
       "beginCaptures": { "0": { "name": "punctuation.section.interpolation.begin.raw.lask" } },
       "endCaptures": { "0": { "name": "punctuation.section.interpolation.end.raw.lask" } },
-      "patterns": [{ "include": "#expression" }]
+      "patterns": [{ "include": "#brace-group" }, { "include": "#expression" }]
+    },
+    "bracket-group": {
+      "comment": "A list inside the env of $[...]: its ] must not close the env.",
+      "begin": "\\[",
+      "end": "\\]",
+      "beginCaptures": { "0": { "name": "punctuation.section.brackets.begin.lask" } },
+      "endCaptures": { "0": { "name": "punctuation.section.brackets.end.lask" } },
+      "patterns": [{ "include": "#bracket-group" }, { "include": "#expression" }]
+    },
+    "brace-group": {
+      "comment": "A record or block inside #{...} or #!{...}: its } must not close the hole.",
+      "begin": "\\{",
+      "end": "\\}",
+      "beginCaptures": { "0": { "name": "punctuation.section.braces.begin.lask" } },
+      "endCaptures": { "0": { "name": "punctuation.section.braces.end.lask" } },
+      "patterns": [{ "include": "#brace-group" }, { "include": "#expression" }]
     },
     "command": {
       "comment": "$ cmd, $1 cmd, $2 cmd, $* cmd, $[env] cmd: the rest of the line is a command string.",
@@ -109,7 +125,7 @@
           "begin": "(?<=\\[)",
           "end": "\\]",
           "endCaptures": { "0": { "name": "punctuation.section.brackets.end.lask" } },
-          "patterns": [{ "include": "#expression" }]
+          "patterns": [{ "include": "#bracket-group" }, { "include": "#expression" }]
         },
         { "name": "constant.character.escape.lask", "match": "\\\\#!?\\{" },
         { "include": "#raw-hole" },
