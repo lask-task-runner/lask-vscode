@@ -1,16 +1,24 @@
 import { execFile } from "child_process";
-import { commands, window } from "vscode";
+import { commands, window, workspace } from "vscode";
 import { LanguageClient } from "vscode-languageclient/node";
 
 let client; // : LanguageClient | undefined;
 
-async function startLanguageClient(context) {
+// The `lask` executable: `lask.executablePath`, or the setting's former
+// name, `vscode-lask.executablePath`, or else `lask` from the PATH.
+function executable() {
+	const current = workspace.getConfiguration("lask").get("executablePath");
+	const former = workspace.getConfiguration("vscode-lask").get("executablePath");
+	return current || former || "lask";
+}
+
+async function startLanguageClient() {
+	const command = executable();
 	try {
-		const command = "lask";
-    const serverOptions = {
+		const serverOptions = {
 			command,
-      args: await serverArgs(command),
-    };
+			args: await serverArgs(command),
+		};
 		const clientOptions = {
 			documentSelector: [
 				{
@@ -18,11 +26,19 @@ async function startLanguageClient(context) {
 					language: "lask",
 				},
 			],
+			// The server reads its settings under `lask` (inlayHints, ...);
+			// this sends them again whenever they change.
+			synchronize: {
+				configurationSection: "lask",
+			},
 		};
 		client = new LanguageClient("Lask Language Server", serverOptions, clientOptions);
 		await client.start();
 	} catch (e) {
-		window.showErrorMessage("Failed to start Lask Language Server.");
+		client = undefined;
+		window.showErrorMessage(
+			`Failed to start the Lask language server with '${command}'. Install lask, or set lask.executablePath.`
+		);
 		window.showErrorMessage(`${e}`);
 	}
 }
@@ -37,23 +53,34 @@ function serverArgs(command) {
 	});
 }
 
+// A restart starts the server anew, so that it is the executable the
+// settings name now.
 async function restartLanguageClient() {
 	try {
-		if (client === undefined) {
-			throw new Error();
+		if (client !== undefined) {
+			await client.stop();
+			client = undefined;
 		}
-		await client.restart();
 	} catch (e) {
-		window.showErrorMessage("Failed to restart Lask Language Server.");
+		window.showErrorMessage("Failed to stop the Lask language server.");
 		window.showErrorMessage(`${e}`);
 	}
+	await startLanguageClient();
 }
 
 export async function activate(context) {
 	context.subscriptions.push(
-		commands.registerCommand("lask.restartLanguageServer", () => restartLanguageClient())
+		commands.registerCommand("lask.restartLanguageServer", () => restartLanguageClient()),
+		workspace.onDidChangeConfiguration((event) => {
+			if (
+				event.affectsConfiguration("lask.executablePath") ||
+				event.affectsConfiguration("vscode-lask.executablePath")
+			) {
+				restartLanguageClient();
+			}
+		})
 	);
-	await startLanguageClient(context);
+	await startLanguageClient();
 }
 
 export function deactivate() {

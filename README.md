@@ -25,8 +25,10 @@ This extension talks to the `lask` command-line tool via `lask lsp serve` (`lask
 
 | Setting | Description | Default |
 | --- | --- | --- |
-| `vscode-lask.executablePath` | Path to the `lask` executable. Leave empty to use `lask` from your `PATH`. | `""` |
-| `vscode-lask.lask.inlayHints` | Enable inlay hints. | `true` |
+| `lask.executablePath` | Path to the `lask` executable. Leave empty to use `lask` from your `PATH`. The language server restarts when it changes. | `""` |
+| `lask.inlayHints` | Show, as an inlay hint, the environment a command expression runs in when it is not written. Read by the language server (Lask 0.23.0 or later). | `true` |
+
+`vscode-lask.executablePath`, the former name of `lask.executablePath`, is still read when the new setting is empty.
 
 ## Commands
 
