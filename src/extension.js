@@ -1,4 +1,3 @@
-import { execFile } from "child_process";
 import { commands, window, workspace } from "vscode";
 import { LanguageClient } from "vscode-languageclient/node";
 
@@ -17,7 +16,7 @@ async function startLanguageClient() {
 	try {
 		const serverOptions = {
 			command,
-			args: await serverArgs(command),
+			args: ["lsp", "serve"],
 		};
 		const clientOptions = {
 			documentSelector: [
@@ -41,16 +40,6 @@ async function startLanguageClient() {
 		);
 		window.showErrorMessage(`${e}`);
 	}
-}
-
-// The language server is `lask lsp serve`; a lask older than that
-// names it `lask serve`, which a newer one still answers to.
-function serverArgs(command) {
-	return new Promise((resolve) => {
-		execFile(command, ["lsp", "serve", "--help"], (error) => {
-			resolve(error ? ["serve"] : ["lsp", "serve"]);
-		});
-	});
 }
 
 // A restart starts the server anew, so that it is the executable the

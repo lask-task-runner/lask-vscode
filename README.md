@@ -13,7 +13,7 @@
 
 ## Requirements
 
-This extension talks to the `lask` command-line tool via `lask lsp serve` (`lask serve` with a Lask that predates it); it does not bundle Lask itself. Install the CLI first — see [Installation](https://lask-task-runner.github.io/guide/installation) (Homebrew, a release archive, or building from source) — and make sure `lask` is on your `PATH`, or point the extension at it explicitly (see Settings below).
+This extension talks to the `lask` command-line tool via `lask lsp serve` (Lask 0.20.0 or later); it does not bundle Lask itself. Install the CLI first — see [Installation](https://lask-task-runner.github.io/guide/installation) (Homebrew, a release archive, or building from source) — and make sure `lask` is on your `PATH`, or point the extension at it explicitly (see Settings below).
 
 ## Getting Started
 
