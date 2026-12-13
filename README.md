@@ -6,6 +6,10 @@
 
 - **Diagnostics**: syntax, name resolution, and type errors are reported as you type and on save.
 - **Hover**: hover over a name to see its inferred type and documentation.
+- **Go to Definition and Find All References** (Lask 0.23.0 or later): for functions, local bindings, types, access declarations, classes and their methods, namespaces, import paths and command words, across the project and its dependencies.
+- **Rename Symbol** (Lask 0.23.0 or later): renames a name in every module of the project that uses it. A rename that would change what the program means, such as one in a dependency, is refused.
+- **Outline and signature help** (Lask 0.23.0 or later): the Outline view lists a file's declarations, and the parameters of the function being called show as you type its arguments.
+- **Inlay hints** (Lask 0.23.0 or later): the environment a command expression runs in, when the code does not write it. Turn them off with `lask.inlayHints`.
 - **Semantic highlighting**: token colors are provided by the language server, on top of a TextMate grammar that colors a file before the server answers.
 - **Comments and brackets**: `Toggle Line Comment` (`//`) and `Toggle Block Comment` (`/* */`) work, brackets and quotes close automatically, and brackets inside comments and strings are not colorized or matched.
 - **Formatting**: `Format Document` formats a `.lask` file with the same rules as `lask fmt` (Lask 0.11.0 or later). Set `editor.formatOnSave` to format on every save.
