@@ -8,12 +8,14 @@
       "patterns": [
         { "include": "#comment" },
         { "include": "#command-declaration" },
+        { "include": "#command-next-line" },
         { "include": "#command" },
         { "include": "#string" },
         { "include": "#environment" },
         { "include": "#keyword" },
         { "include": "#constant" },
         { "include": "#number" },
+        { "include": "#refinement-line" },
         { "include": "#refinement" },
         { "include": "#type" },
         { "include": "#declaration" },
@@ -111,6 +113,24 @@
       "endCaptures": { "0": { "name": "punctuation.section.braces.end.lask" } },
       "patterns": [{ "include": "#brace-group" }, { "include": "#expression" }]
     },
+    "command-next-line": {
+      "comment": "A head with nothing after it on its line ($, $1, $2, $*, $[env]): the command string is the next line (spec 6.6). The env may hold lists two deep.",
+      "name": "meta.command.lask",
+      "begin": "(\\$(?:[12*])?)(?:(\\[)((?:[^\\[\\]]|\\[(?:[^\\[\\]]|\\[[^\\[\\]]*\\])*\\])*)(\\]))?\\s*$",
+      "beginCaptures": {
+        "1": { "name": "keyword.operator.command.lask" },
+        "2": { "name": "punctuation.section.brackets.begin.lask" },
+        "3": { "patterns": [{ "include": "#bracket-group" }, { "include": "#expression" }] },
+        "4": { "name": "punctuation.section.brackets.end.lask" }
+      },
+      "end": "(?!\\G)$",
+      "patterns": [
+        { "name": "constant.character.escape.lask", "match": "\\\\#!?\\{" },
+        { "include": "#raw-hole" },
+        { "include": "#interpolation" },
+        { "name": "string.unquoted.command.lask", "match": "[^#\\\\\\s][^#\\\\]*|\\\\|#(?!!?\\{)" }
+      ]
+    },
     "command": {
       "comment": "$ cmd, $1 cmd, $2 cmd, $* cmd, $[env] cmd: the rest of the line is a command string.",
       "name": "meta.command.lask",
@@ -148,9 +168,9 @@
           "match": "\\b(?:import|export|internal|from|as|type|command)\\b"
         },
         {
-          "comment": "`within` is a keyword only before the brace of an access constraint (spec 3.3, 5).",
+          "comment": "`within` is a keyword before an access constraint, a brace or a name, and not where it is called (`within(...)`) (spec 3.3, 5).",
           "name": "keyword.other.lask",
-          "match": "(?<![.\\w])within(?=\\s*\\{)"
+          "match": "(?<![.\\w])within(?=\\s*\\{|\\s+[A-Za-z_])"
         },
         {
           "name": "keyword.other.on.lask",
@@ -167,6 +187,11 @@
     "number": {
       "name": "constant.numeric.lask",
       "match": "\\b\\d+(?:\\.\\d+)?\\b"
+    },
+    "refinement-line": {
+      "comment": "`where` that begins a line of a declaration's header continues its refinement (spec 4.7, 6.5), unless it is a name being bound (`where = ...`).",
+      "match": "^\\s+(where)\\b(?!\\s*=(?!=))",
+      "captures": { "1": { "name": "keyword.other.lask" } }
     },
     "refinement": {
       "comment": "`where` is a keyword only directly after a type (spec 3.3, 4.7): an upper-case name, or the `>` that closes its arguments.",
